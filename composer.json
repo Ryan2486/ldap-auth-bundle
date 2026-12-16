@@ -8,6 +8,7 @@
         "ext-ldap": "*",
         "symfony/config": "^7.4 || ^8.0",
         "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0",
         "symfony/http-foundation": "^7.4 || ^8.0",
         "symfony/http-kernel": "^7.4 || ^8.0",
         "symfony/ldap": "^7.4 || ^8.0",
@@ -31,5 +32,10 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.2.x-dev"
+        }
     }
 }

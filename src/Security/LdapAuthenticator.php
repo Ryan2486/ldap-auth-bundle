@@ -55,7 +55,7 @@ final class LdapAuthenticator extends AbstractAuthenticator implements Authentic
 
         $request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, $identifier);
 
-            if (!$this->csrfTokenManager->isTokenValid(new CsrfToken(self::CSRF_TOKEN_ID, $csrfToken))) {
+        if (!$this->csrfTokenManager->isTokenValid(new CsrfToken(self::CSRF_TOKEN_ID, $csrfToken))) {
             throw new CustomUserMessageAuthenticationException('Jeton CSRF invalide.');
         }
 
