@@ -78,7 +78,9 @@ final class LdapAuthenticator extends AbstractAuthenticator implements Authentic
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        $targetPath = $this->getTargetPath($request->getSession(), $firewallName) ?? $this->defaultTargetPath;
+        $session = $request->getSession();
+        $targetPath = $this->getTargetPath($session, $firewallName) ?? $this->defaultTargetPath;
+        $this->removeTargetPath($session, $firewallName);
 
         return new RedirectResponse($targetPath);
     }
